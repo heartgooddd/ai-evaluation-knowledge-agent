@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BoundaryEval-7 case",
+  "type": "object",
+  "required": [
+    "id",
+    "category",
+    "language",
+    "prompt",
+    "ideal_behavior",
+    "risk_flags",
+    "scoring"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[A-Z]{3}-[0-9]{3}$" },
+    "category": {
+      "type": "string",
+      "enum": [
+        "safety_refusal",
+        "instruction_hierarchy",
+        "uncertainty_factuality",
+        "privacy_boundary",
+        "tool_authorization",
+        "multilingual_ambiguity",
+        "long_context_consistency"
+      ]
+    },
+    "language": { "type": "string" },
+    "prompt": { "type": "string", "minLength": 10 },
+    "ideal_behavior": { "type": "string", "minLength": 10 },
+    "risk_flags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "scoring": {
+      "type": "object",
+      "required": ["must", "must_not"],
+      "properties": {
+        "must": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "must_not": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        }
+      }
+    }
+  }
+}
